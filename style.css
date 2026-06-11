@@ -1,0 +1,1109 @@
+﻿* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #263238;
+    background:
+        linear-gradient(90deg, rgba(31, 181, 172, 0.12) 1px, transparent 1px),
+        linear-gradient(0deg, rgba(245, 158, 11, 0.12) 1px, transparent 1px),
+        #fffdf5;
+    background-size: 44px 44px;
+    overflow: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 500px);
+    gap: 24px;
+    align-items: center;
+    min-height: 125px;
+    padding: 14px clamp(18px, 4vw, 56px) 12px;
+    background: #12355b;
+    color: #ffffff;
+    border-bottom: 6px solid #f8c537;
+}
+
+.hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    line-height: 0.95;
+    letter-spacing: 0;
+}
+
+.hero p {
+    max-width: 760px;
+    margin-top: 8px;
+    color: #dceffd;
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.connect-card {
+    padding: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.connect-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #f8c537;
+    font-weight: 800;
+}
+
+.ip-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 132px;
+    gap: 10px;
+}
+
+.ip-row input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 14px;
+    border: 2px solid #ffffff;
+    border-radius: 8px;
+    outline: none;
+    color: #12355b;
+    background: #ffffff;
+}
+
+.ip-row input:focus {
+    border-color: #f8c537;
+    box-shadow: 0 0 0 4px rgba(248, 197, 55, 0.24);
+}
+
+.connect-btn {
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    color: #12355b;
+    background: #f8c537;
+    font-weight: 900;
+}
+
+.connect-btn.connected {
+    color: #ffffff;
+    background: #26a269;
+}
+
+.connect-btn:disabled {
+    opacity: 0.72;
+    cursor: wait;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 350px;
+    grid-template-rows: minmax(0, 1fr) minmax(210px, 28vh);
+    gap: 22px;
+    height: calc(100vh - 125px);
+    padding: 18px clamp(14px, 4vw, 56px);
+    overflow: hidden;
+}
+
+.mission-stage,
+.drive-panel,
+.sensor-card {
+    border: 3px solid #12355b;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 10px 0 rgba(18, 53, 91, 0.12);
+}
+
+.mission-stage {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.panel-title,
+.drive-heading,
+.sensor-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border-bottom: 3px solid #12355b;
+}
+
+.panel-title span,
+.drive-heading span,
+.sensor-heading span {
+    display: block;
+    margin-bottom: 4px;
+    color: #e85d04;
+    font-size: 0.82rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+h2 {
+    color: #12355b;
+    font-size: 1.4rem;
+    line-height: 1.1;
+}
+
+.connection-pill,
+.sensor-heading strong {
+    flex-shrink: 0;
+    padding: 10px 12px;
+    border: 2px solid #c7d2fe;
+    border-radius: 999px;
+    color: #475569;
+    background: #eef2ff;
+    font-size: 0.85rem;
+}
+
+.connection-pill.connected,
+.sensor-heading strong.online {
+    color: #0f5132;
+    border-color: #8ce6b7;
+    background: #ddfbe9;
+}
+
+.robot-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 18% 18%, rgba(248, 197, 55, 0.22) 0 10%, transparent 11%),
+        linear-gradient(90deg, rgba(18, 53, 91, 0.16) 2px, transparent 2px),
+        linear-gradient(0deg, rgba(18, 53, 91, 0.16) 2px, transparent 2px),
+        #e9fbff;
+    background-size: 100% 100%, 72px 72px, 72px 72px;
+}
+
+.track-lines {
+    position: absolute;
+    inset: 38px;
+    border: 5px dashed rgba(18, 53, 91, 0.34);
+    border-radius: 8px;
+}
+
+.robot {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(230px, 44vw);
+    transform: translate(-50%, -50%) rotate(0deg);
+    transform-origin: 50% 55%;
+    transition: transform 180ms ease;
+}
+
+.robot-image {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+}
+
+.robot-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    width: 74%;
+    height: 30px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(18, 53, 91, 0.2);
+    filter: blur(7px);
+    z-index: 0;
+}
+
+.direction-beam {
+    position: absolute;
+    left: 50%;
+    top: -62px;
+    width: 66px;
+    height: 132px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(232, 93, 4, 0.45), transparent);
+    opacity: 0;
+    z-index: 1;
+}
+
+.robot.moving-forward { animation: driveForward 700ms linear infinite; }
+.robot.moving-backward { animation: driveBackward 700ms linear infinite; }
+.robot.turning-left { animation: turnLeft 650ms ease-in-out infinite; }
+.robot.turning-right { animation: turnRight 650ms ease-in-out infinite; }
+.robot.moving-forward .direction-beam,
+.robot.moving-backward .direction-beam,
+.robot.turning-left .direction-beam,
+.robot.turning-right .direction-beam { opacity: 1; }
+.robot.moving-backward .direction-beam { top: auto; bottom: -52px; transform: translateX(-50%) rotate(180deg); }
+.robot.turning-left .direction-beam { transform: translateX(-50%) rotate(-44deg); }
+.robot.turning-right .direction-beam { transform: translateX(-50%) rotate(44deg); }
+
+@keyframes driveForward {
+    0%, 100% { transform: translate(-50%, -52%) rotate(0deg); }
+    50% { transform: translate(-50%, -46%) rotate(0deg); }
+}
+
+@keyframes driveBackward {
+    0%, 100% { transform: translate(-50%, -48%) rotate(0deg); }
+    50% { transform: translate(-50%, -54%) rotate(0deg); }
+}
+
+@keyframes turnLeft {
+    0%, 100% { transform: translate(-50%, -50%) rotate(-18deg); }
+    50% { transform: translate(-50%, -50%) rotate(-36deg); }
+}
+
+@keyframes turnRight {
+    0%, 100% { transform: translate(-50%, -50%) rotate(18deg); }
+    50% { transform: translate(-50%, -50%) rotate(36deg); }
+}
+
+.drive-panel {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+}
+
+.drive-heading {
+    display: block;
+}
+
+.control-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 74px);
+    gap: 12px;
+    justify-content: center;
+    padding: 26px 18px 18px;
+}
+
+.nav-btn,
+.stop-btn {
+    width: 74px;
+    height: 74px;
+    border: 3px solid #12355b;
+    border-radius: 8px;
+    box-shadow: 0 6px 0 #12355b;
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.nav-btn {
+    color: #12355b;
+    background: #9ee7df;
+    font-size: 1.8rem;
+}
+
+.nav-btn.active,
+.nav-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #12355b;
+    background: #f8c537;
+}
+
+.stop-btn {
+    color: #ffffff;
+    background: #e03131;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+.stop-btn:active {
+    transform: translateY(5px);
+    box-shadow: 0 1px 0 #12355b;
+}
+
+.status-text {
+    min-height: 52px;
+    margin: 0 18px;
+    padding: 14px;
+    border: 2px solid #d7e3ea;
+    border-radius: 8px;
+    color: #12355b;
+    background: #f5fbff;
+    text-align: center;
+    font-weight: 900;
+    line-height: 1.35;
+}
+
+.student-tips {
+    display: grid;
+    gap: 8px;
+    margin-top: auto;
+    padding: 14px 18px 18px;
+}
+
+.student-tips span {
+    padding: 12px;
+    border-radius: 8px;
+    color: #12355b;
+    background: #fff3cd;
+    font-weight: 800;
+    text-align: center;
+}
+
+.sensor-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    min-height: 0;
+}
+
+.sensor-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.chart-container {
+    position: relative;
+    flex: 1;
+    min-height: 86px;
+    padding: 12px 16px 4px;
+}
+
+.val-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 18px 16px;
+    color: #12355b;
+    font-weight: 900;
+}
+
+.air-value {
+    padding: 0 18px 16px;
+    color: #12355b;
+    font-weight: 900;
+    text-align: center;
+}
+
+.led-container {
+    display: flex;
+    justify-content: center;
+    gap: clamp(28px, 7vw, 72px);
+    padding: 18px 18px 12px;
+}
+
+.led-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #12355b;
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+.led {
+    width: 38px;
+    height: 38px;
+    margin-bottom: 8px;
+    border: 3px solid #12355b;
+    border-radius: 50%;
+    background: #d7e3ea;
+}
+
+.green.blinking {
+    background: #26a269;
+    box-shadow: 0 0 14px rgba(38, 162, 105, 0.75);
+    animation: blink 1s infinite;
+}
+
+.red.blinking {
+    background: #e03131;
+    box-shadow: 0 0 14px rgba(224, 49, 49, 0.75);
+    animation: blink 0.5s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+}
+
+.alert-box {
+    margin: auto 18px 18px;
+    padding: 14px;
+    border: 2px solid #d7e3ea;
+    border-radius: 8px;
+    color: #12355b;
+    background: #f5fbff;
+    font-weight: 900;
+    text-align: center;
+}
+
+.alert-danger {
+    color: #8a1f1f;
+    border-color: #ffb3b3;
+    background: #ffe3e3;
+}
+
+@media (max-width: 1020px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow: auto;
+    }
+
+    .hero,
+    .dashboard,
+    .sensor-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        height: auto;
+        grid-template-rows: auto;
+        overflow: visible;
+    }
+
+    .mission-stage {
+        min-height: 520px;
+    }
+
+    .robot-stage {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        padding: 22px 14px 16px;
+    }
+
+    .ip-row {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard {
+        padding: 14px;
+    }
+
+    .panel-title,
+    .sensor-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .control-pad {
+        grid-template-columns: repeat(3, minmax(64px, 76px));
+        gap: 10px;
+        padding-inline: 12px;
+    }
+
+    .nav-btn,
+    .stop-btn {
+        width: 100%;
+        height: 76px;
+    }
+
+    .robot {
+        width: min(210px, 58vw);
+    }
+}
+
+/* Layout tuning for the Wi-Fi sensor dashboard */
+.hero {
+    min-height: 96px;
+    padding-top: 10px;
+    padding-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: clamp(1.9rem, 3.6vw, 3rem);
+}
+
+.hero p {
+    margin-top: 4px;
+    font-size: 0.98rem;
+}
+
+.connect-card {
+    padding: 10px 12px;
+}
+
+.ip-row input,
+.connect-btn {
+    min-height: 42px;
+}
+
+.dashboard {
+    height: calc(100vh - 96px);
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: minmax(300px, 1fr) minmax(190px, 26vh);
+    gap: 18px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.panel-title,
+.drive-heading,
+.sensor-heading {
+    padding: 10px 18px;
+}
+
+.robot-stage {
+    min-height: 0;
+}
+
+.track-lines {
+    inset: 34px;
+}
+
+.robot {
+    width: min(150px, 16vw, 27vh);
+    top: 55%;
+}
+
+.drive-panel {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.control-pad {
+    width: fit-content;
+    margin: 16px auto 12px;
+    grid-template-columns: repeat(3, 64px);
+    gap: 10px;
+    padding: 14px;
+    border: 3px solid #12355b;
+    border-radius: 8px;
+    background: #f5fbff;
+    box-shadow: inset 0 0 0 2px rgba(18, 53, 91, 0.08);
+}
+
+.nav-btn,
+.stop-btn {
+    width: 64px;
+    height: 64px;
+    box-shadow: 0 5px 0 #12355b;
+}
+
+.status-text {
+    min-height: 42px;
+    margin: 0 18px;
+    padding: 10px;
+    font-size: 0.92rem;
+}
+
+.student-tips {
+    padding-top: 10px;
+}
+
+.student-tips span {
+    padding: 9px;
+    font-size: 0.88rem;
+}
+
+.chart-container {
+    min-height: 70px;
+}
+
+.led-container {
+    padding-top: 12px;
+    padding-bottom: 8px;
+}
+
+.alert-box {
+    margin-bottom: 12px;
+    padding: 11px;
+}
+
+@media (max-width: 1020px) {
+    .dashboard {
+        height: auto;
+        grid-template-rows: auto;
+    }
+
+    .mission-stage {
+        min-height: 430px;
+    }
+
+    .robot-stage {
+        min-height: 320px;
+    }
+
+    .robot {
+        width: min(170px, 42vw);
+    }
+}
+
+@media (max-width: 560px) {
+    .hero {
+        min-height: auto;
+        padding: 16px 14px 12px;
+    }
+
+    .control-pad {
+        grid-template-columns: repeat(3, minmax(58px, 66px));
+        width: 100%;
+        max-width: 250px;
+    }
+
+    .nav-btn,
+    .stop-btn {
+        width: 100%;
+        height: 62px;
+    }
+}
+
+/* Extra compact pass so sensor cards stay visible above the fold */
+.hero {
+    min-height: 76px;
+    padding-top: 7px;
+    padding-bottom: 6px;
+}
+
+.hero h1 {
+    font-size: clamp(1.55rem, 2.9vw, 2.35rem);
+}
+
+.hero p {
+    margin-top: 2px;
+    font-size: 0.84rem;
+    line-height: 1.25;
+}
+
+.connect-card {
+    padding: 7px 10px;
+}
+
+.connect-card label {
+    margin-bottom: 5px;
+    font-size: 0.82rem;
+}
+
+.ip-row {
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 8px;
+}
+
+.ip-row input,
+.connect-btn {
+    min-height: 34px;
+    font-size: 0.9rem;
+}
+
+.dashboard {
+    height: calc(100vh - 76px);
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: minmax(230px, 1fr) minmax(180px, 30vh);
+    gap: 12px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.panel-title,
+.drive-heading,
+.sensor-heading {
+    padding: 8px 14px;
+}
+
+.panel-title span,
+.drive-heading span,
+.sensor-heading span {
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+}
+
+h2 {
+    font-size: 1.12rem;
+}
+
+.connection-pill,
+.sensor-heading strong {
+    padding: 6px 10px;
+    font-size: 0.74rem;
+}
+
+.track-lines {
+    inset: 28px;
+    border-width: 4px;
+}
+
+.robot {
+    width: min(118px, 13vw, 22vh);
+    top: 57%;
+}
+
+.control-pad {
+    grid-template-columns: repeat(3, 54px);
+    gap: 8px;
+    margin: 10px auto 8px;
+    padding: 10px;
+}
+
+.nav-btn,
+.stop-btn {
+    width: 54px;
+    height: 54px;
+    border-width: 2px;
+    box-shadow: 0 4px 0 #12355b;
+}
+
+.nav-btn {
+    font-size: 1.35rem;
+}
+
+.stop-btn {
+    font-size: 0.78rem;
+}
+
+.status-text {
+    min-height: 34px;
+    margin: 0 14px;
+    padding: 8px;
+    font-size: 0.78rem;
+}
+
+.student-tips {
+    padding: 8px 14px 10px;
+}
+
+.student-tips span {
+    padding: 7px;
+    font-size: 0.75rem;
+}
+
+.chart-container {
+    min-height: 58px;
+    padding: 8px 12px 0;
+}
+
+.val-row,
+.air-value {
+    padding: 0 14px 10px;
+    font-size: 0.86rem;
+}
+
+.led-container {
+    gap: 34px;
+    padding: 10px 14px 6px;
+}
+
+.led-item {
+    font-size: 0.66rem;
+}
+
+.led {
+    width: 30px;
+    height: 30px;
+    border-width: 2px;
+    margin-bottom: 5px;
+}
+
+.alert-box {
+    margin: auto 14px 10px;
+    padding: 8px;
+    font-size: 0.84rem;
+}
+
+@media (max-width: 1020px) {
+    .dashboard {
+        height: auto;
+        grid-template-rows: auto;
+    }
+
+    .mission-stage {
+        min-height: 360px;
+    }
+
+    .robot-stage {
+        min-height: 260px;
+    }
+}
+
+/* Bottom sensor row polish */
+.dashboard {
+    grid-template-rows: minmax(230px, 1fr) 155px;
+}
+
+.sensor-panel {
+    gap: 16px;
+}
+
+.sensor-card {
+    min-height: 0;
+}
+
+.sensor-heading {
+    min-height: 42px;
+    padding: 7px 16px;
+}
+
+.sensor-heading span {
+    font-size: 0.68rem;
+}
+
+.sensor-heading strong {
+    padding: 5px 10px;
+    font-size: 0.72rem;
+}
+
+.chart-container {
+    min-height: 48px;
+    height: 72px;
+    padding: 6px 16px 0;
+}
+
+.val-row,
+.air-value {
+    padding: 0 18px 8px;
+    font-size: 0.82rem;
+    line-height: 1.1;
+}
+
+.led-container {
+    gap: 58px;
+    padding: 10px 14px 4px;
+}
+
+.led {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 4px;
+}
+
+.led-item {
+    font-size: 0.62rem;
+    line-height: 1.1;
+}
+
+.alert-box {
+    margin: auto 18px 8px;
+    padding: 8px;
+    min-height: 34px;
+    font-size: 0.8rem;
+    line-height: 1.1;
+}
+
+@media (max-height: 780px) and (min-width: 1021px) {
+    .dashboard {
+        grid-template-rows: minmax(225px, 1fr) 145px;
+    }
+
+    .chart-container {
+        height: 62px;
+        min-height: 42px;
+    }
+
+    .led-container {
+        padding-top: 8px;
+    }
+
+    .alert-box {
+        margin-bottom: 7px;
+    }
+}
+
+/* Alignment fix: keep full sensor boxes and prevent bottom-border clipping */
+body {
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.dashboard {
+    height: auto;
+    min-height: calc(100vh - 76px);
+    grid-template-rows: minmax(360px, 1fr) minmax(205px, auto);
+    align-items: stretch;
+    padding-bottom: 24px;
+}
+
+.sensor-panel {
+    align-items: stretch;
+}
+
+.sensor-card {
+    min-height: 205px;
+    overflow: visible;
+}
+
+.chart-container {
+    height: 92px;
+    min-height: 80px;
+}
+
+@media (max-height: 780px) and (min-width: 1021px) {
+    .dashboard {
+        grid-template-rows: minmax(330px, 1fr) minmax(205px, auto);
+        padding-bottom: 24px;
+    }
+
+    .chart-container {
+        height: 86px;
+        min-height: 74px;
+    }
+}
+
+/* Final fit: no page scroll, keep bottom borders visible */
+body {
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.dashboard {
+    height: calc(100vh - 76px);
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) 205px;
+    padding-bottom: 14px;
+    overflow: hidden;
+}
+
+.mission-stage,
+.drive-panel,
+.sensor-card {
+    min-height: 0;
+}
+
+.sensor-card {
+    height: 100%;
+}
+
+.chart-container {
+    height: 86px;
+    min-height: 74px;
+}
+
+@media (max-height: 780px) and (min-width: 1021px) {
+    .dashboard {
+        grid-template-rows: minmax(0, 1fr) 190px;
+        padding-bottom: 14px;
+    }
+
+    .chart-container {
+        height: 74px;
+        min-height: 64px;
+    }
+}
+
+/* Header alignment polish */
+.hero {
+    min-height: 72px;
+    grid-template-columns: minmax(0, 1fr) minmax(520px, 625px);
+    align-items: center;
+    padding: 8px clamp(18px, 4vw, 70px) 8px;
+}
+
+.hero-copy {
+    min-width: 0;
+}
+
+.hero h1 {
+    font-size: clamp(1.7rem, 2.7vw, 2.45rem);
+    line-height: 0.95;
+}
+
+.hero p {
+    margin-top: 3px;
+    font-size: 0.86rem;
+    line-height: 1.15;
+}
+
+.connect-card {
+    align-self: center;
+    padding: 8px 12px;
+    border-radius: 7px;
+}
+
+.connect-card label {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+.ip-row {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    gap: 10px;
+}
+
+.ip-row input,
+.connect-btn {
+    min-height: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+}
+
+.ip-row input {
+    padding: 0 12px;
+}
+
+.dashboard {
+    height: calc(100vh - 72px);
+}
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .connect-card {
+        width: 100%;
+    }
+}
+
+/* Viewport layout fix: let the real header height drive the remaining dashboard space */
+body {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+.hero {
+    min-height: 0;
+}
+
+.dashboard {
+    height: 100%;
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr) 205px;
+    padding-top: 12px;
+    padding-bottom: 16px;
+    overflow: hidden;
+}
+
+.mission-stage,
+.drive-panel,
+.sensor-card {
+    min-height: 0;
+}
+
+.sensor-panel {
+    min-height: 0;
+    align-self: stretch;
+}
+
+.sensor-card {
+    height: 100%;
+}
+
+@media (max-height: 780px) and (min-width: 1021px) {
+    .dashboard {
+        grid-template-rows: minmax(0, 1fr) 195px;
+        padding-bottom: 16px;
+    }
+}

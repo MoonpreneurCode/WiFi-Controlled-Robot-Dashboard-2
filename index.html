@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pico Pilot Wi-Fi Sensor Robot</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-copy">
+            <h1>Pico Pilot</h1>
+            <p>Enter your robot IP address, connect, drive, and monitor live sensor data.</p>
+        </div>
+
+        <section class="connect-card" aria-label="Robot Wi-Fi connection">
+            <label for="robot-ip">Robot IP Address</label>
+            <div class="ip-row">
+                <input id="robot-ip" type="text" inputmode="decimal" placeholder="Example: 192.168.1.42" autocomplete="off">
+                <button type="button" id="connect" class="connect-btn">Connect</button>
+            </div>
+        </section>
+    </header>
+
+    <main class="dashboard sensor-dashboard">
+        <section class="mission-stage" aria-label="Robot movement preview">
+            <div class="panel-title">
+                <div>
+                    <span>Live Robot Preview</span>
+                    <h2>Movement and safety feed</h2>
+                </div>
+                <strong id="connection-pill" class="connection-pill">Waiting for IP</strong>
+            </div>
+
+            <div class="robot-stage">
+                <div class="track-lines"></div>
+                <div id="robot" class="robot">
+                    <div class="robot-shadow"></div>
+                    <img src="robot.png" alt="Pico robot preview" class="robot-image">
+                    <div class="direction-beam"></div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="drive-panel" aria-label="Robot driving controls">
+            <div class="drive-heading">
+                <span>Drive Pad</span>
+                <h2>Hold to move</h2>
+            </div>
+
+            <div class="control-pad">
+                <div></div>
+                <button type="button" class="nav-btn forward" data-command="F" aria-label="Move forward">
+                    <span>&#9650;</span>
+                </button>
+                <div></div>
+
+                <button type="button" class="nav-btn left" data-command="L" aria-label="Turn left">
+                    <span>&#9664;</span>
+                </button>
+                <button type="button" class="stop-btn" data-command="S">STOP</button>
+                <button type="button" class="nav-btn right" data-command="R" aria-label="Turn right">
+                    <span>&#9654;</span>
+                </button>
+
+                <div></div>
+                <button type="button" class="nav-btn backward" data-command="B" aria-label="Move backward">
+                    <span>&#9660;</span>
+                </button>
+                <div></div>
+            </div>
+
+            <p id="status-text" class="status-text">Enter the Pico W IP address to begin.</p>
+
+            <div class="student-tips" aria-label="Student driving tips">
+                <span>Keyboard: arrows or W A S D</span>
+            </div>
+        </aside>
+
+        <section class="sensor-panel" aria-label="Live robot sensor data">
+            <article class="sensor-card safety-card">
+                <div class="sensor-heading">
+                    <span>Safety Monitor</span>
+                    <strong id="sensor-status">Offline</strong>
+                </div>
+                <div class="led-container">
+                    <div class="led-item">
+                        <div id="led-green" class="led green blinking"></div>
+                        <p>SYSTEM SAFE</p>
+                    </div>
+                    <div class="led-item">
+                        <div id="led-red" class="led red"></div>
+                        <p>DANGER ALERT</p>
+                    </div>
+                </div>
+                <div id="alert-msg" class="alert-box">Status: Waiting for data</div>
+            </article>
+
+            <article class="sensor-card">
+                <div class="sensor-heading">
+                    <span>Environment</span>
+                    <strong>Live</strong>
+                </div>
+                <div class="chart-container">
+                    <canvas id="envChart"></canvas>
+                </div>
+                <div class="val-row">
+                    <p>Temp: <span id="temp">--</span> &deg;C</p>
+                    <p>Hum: <span id="hum">--</span> %</p>
+                </div>
+            </article>
+
+            <article class="sensor-card">
+                <div class="sensor-heading">
+                    <span>Air Quality</span>
+                    <strong>MQ135</strong>
+                </div>
+                <div class="chart-container">
+                    <canvas id="airChart"></canvas>
+                </div>
+                <p class="air-value">MQ Value: <span id="air">--</span></p>
+            </article>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
